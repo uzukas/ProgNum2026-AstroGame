@@ -10,6 +10,7 @@ import numpy as np
 import random
 
 class Game_Engine:
+"""The game loop""""
     def __init__(self):
         self.on = True # turn this false to turn off the game
         self.player_name = ""
@@ -20,6 +21,7 @@ class Game_Engine:
         self.data_n = 1
 
     def Engine(self):
+        """Run in a while loop to check for your input""""
         self.Starting_Screen() #FOR THE LOVE OF GOD PLEASE ENABLE THIS LATER
         while self.on:
             self.Space()  
@@ -32,12 +34,15 @@ class Game_Engine:
         
 
     def Engine_Stop(self):
+        """ends game""""
         self.on = False # just a function to end the game
 
     def General_Error(self):
+        """error"""
         print('Captain, I do not understand that command. Type "Commands" into the terminal for a list of commands.') # error if i need it
 
     def Starting_Screen(self):
+        """plays at the start of the game"""
         self.Play_Animation(5, "BOOTING...", "SUCCESS")
         self.Play_Animation(0.3, "ENABLING MOTION SENSORS...", "SUCCESS")
         self.Play_Animation(0.1, "CHECKING STATUS...", "SUCCESS")
@@ -50,17 +55,20 @@ class Game_Engine:
         # this part is a bit messy, but necessary dialogue so i wouldnt have to use a separate file
 
     def Space(self):
+        """adds a space so better readability""""
         print("\n" + "-"*20 + "\n") # adds a neat space in the line
 
     def Database(self):
+        """print a list of data""""
         print("SELECT THE SCAN RESULTS FROM DATABASE")
         for key in self.data_list:
-            print(key)
+            print(key) # prints out the list of collected data, unfinished as supposed to be able to read them.
 
     def Return(self):
+        """return sequence when low energy"""
         if self.power > 10:
             print("COMMAND UNAVAILABLE: SECURITY PROTOCOL ACTIVE")
-            print("SECURITY PROTOCOL CANNOT BE OVERRIDEN, ENERGY REQUIREMENT - 10%")
+            print("SECURITY PROTOCOL CANNOT BE OVERRIDEN, ENERGY REQUIREMENT - 10%") # cannot use it
             
         else:
             print("Initiating emergency return sequence...")
@@ -76,16 +84,18 @@ class Game_Engine:
             time.sleep(4)
             print("ERROR: ANOMALY INSIDE AIRCRAFT.")
             time.sleep(4)
-            print("Return sequence aborted. All non-essential systems locked.")
+            print("Return sequence aborted. All non-essential systems locked.") 
         
-            self.alone = False
+            self.alone = False 
 
     def Pause(self):
+        """pauses to not overload with text"""
         print("\n" + "-"*20)
         input(" >>> Press Enter to continue...")
         print("-"*20 + "\n") # added this for when i need to let the reader read
 
     def Commands(self):
+        """"all commands"""
         command_list = """
 These are the available commands:
 --------------------
@@ -121,9 +131,11 @@ I WILL FINISH IT AFTER EXAMS. Currently the only planets you will be ablet to sc
         print(message) # starting message left for the player
 
     def Energy_Loss(self):
+        """loses energy"""
         self.power = self.power - np.random.randint(3, 8) # energy loss will probably change later
 
     def Status(self):
+        """status check""""
         if self.alone:
             print("You are alone. The metal room around you hums with the")
             print("faint vibration of the ion-drive. Condensation drips")
@@ -136,6 +148,7 @@ I WILL FINISH IT AFTER EXAMS. Currently the only planets you will be ablet to sc
             print("You are not alone.")
 
     def Zoom(self):
+        """selects a new planet by checking if its in a dictionary"""
         if self.current_planet in planets:
             print(f"Please select a planet to zoom on. You are currently on planet {planets[self.current_planet]}:")
         else:
@@ -165,6 +178,7 @@ Oberon
                 self.Space()
 
     def Scan(self):
+        """pulls data and animation information depending on the planet you have selected, then appends the data"""
         if self.current_planet not in planets:
             print("No planet is currently selected. Please use the 'zoom' tool.")
             return
@@ -195,6 +209,7 @@ Oberon
         self.Space()
                 
     def Play_Animation(self, duration, start_msg, end_msg, bar_length=20):
+        """Loading animation, customisable to add any lenght and message"""
         steps = 100 
         sleep_time = duration / steps
     
@@ -213,6 +228,7 @@ Oberon
         sys.stdout.write(f"\r{end_msg}".ljust(80) + "\n")
     
     def Confirm(self):
+        """"confirmation window"""
         while True:
             answer = input("Are you sure? (y/n): ").lower().strip()
             if answer in ['y', 'yes']:
@@ -225,7 +241,7 @@ Oberon
 
         
 
-engine = Game_Engine()
+engine = Game_Engine() # defines the class to use later
 
 actions = {
     "help": engine.Help,
@@ -236,7 +252,7 @@ actions = {
     "scan": engine.Scan,
     "noob": engine.Energy_Loss,
     "return": engine.Return,
-    "storage": engine.Database
+    "storage": engine.Database # dictionary of commands tied to a function
 }
 
 planets = {
@@ -247,7 +263,7 @@ planets = {
     "mars": "Mars",
     "rhea": "Rhea",
     "miranda": "Miranda",
-    "oberon": "Oberon"
+    "oberon": "Oberon" # list of planets
 }
 
 scan_database = {
@@ -284,11 +300,11 @@ This is the data2 log from earth you will retrieve.
                 (3, "Processing information", "DATA UPLOADED TO THE DATABASE")
             ],
             "log": """
-This is the data log from mars you will retrieve.
-"""
+This is the data log from mars you will retrieve. 
+""" # dictionary where all game data will be in, scan pulls from here
         }
     ]
 }
 
-engine.Engine()
+engine.Engine() # starts the game
 
